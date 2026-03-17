@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fire Water Earth - Elemental Battle</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', cursive, sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* The 3-way split: Volcano, Ocean, Forest */
+            background: linear-gradient(to right, 
+                #e63946 0%, #e63946 33.3%, 
+                #457b9d 33.3%, #457b9d 66.6%, 
+                #2a9d8f 66.6%, #2a9d8f 100%
+            );
+            color: white;
+            overflow: hidden;
+        }
+
+        .game-card {
+            background: rgba(0, 0, 0, 0.75);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        h1 { font-size: 2.5em; margin-bottom: 10px; }
+        
+        .result-text {
+            font-size: 1.2em;
+            height: 50px;
+            margin: 20px 0;
+            color: #ffb703;
+            font-weight: bold;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 15px 25px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.3);
+        }
+
+        button:active { transform: translateY(4px); box-shadow: none; }
+
+        .fire { background: #ff4d00; color: white; }
+        .water { background: #00d2ff; color: white; }
+        .earth { background: #70e000; color: white; }
+        
+        .fire:hover { box-shadow: 0 0 20px #ff4d00; }
+        .water:hover { box-shadow: 0 0 20px #00d2ff; }
+        .earth:hover { box-shadow: 0 0 20px #70e000; }
+
+        .score-board {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .high-score {
+            color: #fb8500;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .credits {
+            font-size: 0.8em;
+            opacity: 0.7;
+            margin-top: 20px;
+            letter-spacing: 1px;
+        }
+
+        .reset-btn {
+            background: none;
+            border: 1px solid white;
+            color: white;
+            font-size: 0.8em;
+            padding: 5px 10px;
+            margin-top: 10px;
+            opacity: 0.5;
+        }
+        .reset-btn:hover { opacity: 1; background: rgba(255,255,255,0.1); }
+
+    </style>
+</head>
+<body>
+
+<div class="game-card">
+    <h1>Elemental Battle</h1>
+    <div class="high-score">🏆 Best Streak: <span id="highScore">0</span></div>
+    
+    <div class="score-board">
+        <div>You: <b id="userScore">0</b></div>
+        <div>CPU: <b id="compScore">0</b></div>
+    </div>
+
+    <p id="result" class="result-text">Pick your element!</p>
+
+    <div class="btn-container">
+        <button class="fire" onclick="play('fire')">🔥 Fire</button>
+        <button class="water" onclick="play('water')">💧 Water</button>
+        <button class="earth" onclick="play('earth')">🌱 Earth</button>
+    </div>
+
+    <div class="credits">By Bianca, Telsy, and Umu</div>
+    <button class="reset-btn" onclick="resetGame()">Reset All Scores</button>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
